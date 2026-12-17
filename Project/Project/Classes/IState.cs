@@ -9,7 +9,7 @@ namespace Project.Classes
     public interface IState
     {
         void Eat_Apple() { }
-        void Take_Diamond() { }
-        void Hit_Ghost() { }
+        void Take_Diamond(Player player) { }
+        void Hit_Ghost(Player player) { }
     }
 }

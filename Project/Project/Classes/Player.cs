@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Project.Classes
 {
-    internal class Player : Entity
+    public class Player : Entity
     {
         private int energy, energy_max, diamonds, lives;
         private bool use_diamonds;
@@ -21,14 +21,14 @@ namespace Project.Classes
             lives = 3;
             use_diamonds = false;
             current_Direction = Direction.NONE;
-            state = new Normal_State();
+            state = Normal_State.Instance;
         }
         Maze maze = new Maze();
-        void Heal()
+        public void Heal()
         {
             energy = energy_max;
         }
-        void Lose_Life()
+        public void Lose_Life()
         {
             lives--;
             if (lives <= 0)
@@ -40,12 +40,12 @@ namespace Project.Classes
                 Heal();
             }
         }
-        void Lose_Energy(int damage)
+        public void Lose_Energy(int damage)
         {
             energy -= damage;
             if (energy <= 0) { Lose_Life(); }
         }
-        void Open_Door(Entity entity)
+        public void Open_Door(Entity entity)
         {
             if (entity is Item item)
             {
@@ -58,6 +58,30 @@ namespace Project.Classes
                     }
                 }
             }
+        }
+        public void Move()
+        {
+
+        }
+        public void Get_Velocity()
+        {
+
+        }
+        public void Check_Maze_Bounds()
+        {
+
+        }
+        public void Can_Pass_Through()
+        {
+
+        }
+        public void SwitchState(IState newState)
+        {
+            state = newState;
+        }
+        public void GetDiamond(int amount)
+        {
+            diamonds += amount;
         }
     }
 }
