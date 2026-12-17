@@ -19,8 +19,12 @@ namespace Project.Classes
         }
         public void GameOver()
         {
+
         }
-        //public void GameWinner() {}
+        public void GameWinner()
+        {
+
+        }
         public void RemoveEntity(int row, int column)
         {
             Entity_Data[row, column] = null;

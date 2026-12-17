@@ -23,7 +23,6 @@ namespace Project.Classes
             current_Direction = Direction.NONE;
             state = Normal_State.Instance;
         }
-        Maze maze = new Maze();
         public void Heal()
         {
             energy = energy_max;
@@ -33,7 +32,7 @@ namespace Project.Classes
             lives--;
             if (lives <= 0)
             {
-                maze.GameOver();
+                Over_Event();
             }
             else
             {
@@ -59,9 +58,15 @@ namespace Project.Classes
                 }
             }
         }
-        public void Move()
+        public void Move(Entity entity)
         {
-
+            if (entity is Item item)
+            {
+                if (item.type == ItemType.Award)
+                {
+                    Winner_Event();
+                }
+            }
         }
         public void Get_Velocity()
         {
@@ -82,6 +87,14 @@ namespace Project.Classes
         public void GetDiamond(int amount)
         {
             diamonds += amount;
+        }
+
+        public event Game_Event Winner_Event;
+        public event Game_Event Over_Event;
+        public void Initialize_Events(Maze maze)
+        {
+            Winner_Event += maze.GameWinner;
+            Over_Event += maze.GameOver;
         }
     }
 }
